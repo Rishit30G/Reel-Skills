@@ -2,7 +2,8 @@
 import { spawnSync } from 'node:child_process';
 
 const dir = new URL('.', import.meta.url).pathname;
-const src = dir + 'score_raw.wav', dst = dir + 'score.wav';
+// optional: node audio/master.mjs <src.wav> <dst.wav> (defaults: audio/score_raw.wav -> audio/score.wav)
+const [src, dst] = process.argv[3] ? [process.argv[2], process.argv[3]] : [dir + 'score_raw.wav', dir + 'score.wav'];
 const TARGET = 'I=-14:TP=-1:LRA=11';
 const ff = (args) => {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], { encoding: 'utf8' });
@@ -23,4 +24,4 @@ const check = ff(['-i', dst, '-af', 'ebur128=peak=true', '-f', 'null', '-']);
 const summary = check.slice(check.lastIndexOf('Summary:'));
 const I = summary.match(/I:\s+(-?[\d.]+) LUFS/)[1];
 const P = summary.match(/Peak:\s+(-?[\d.]+) dBFS/)?.[1];
-console.log(`mastered audio/score.wav  input ${m.input_i} LUFS -> ${I} LUFS integrated, true peak ${P} dBFS`);
+console.log(`mastered ${dst}  input ${m.input_i} LUFS -> ${I} LUFS integrated, true peak ${P} dBFS`);

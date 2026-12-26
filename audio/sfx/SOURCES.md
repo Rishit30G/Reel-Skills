@@ -59,3 +59,9 @@ only share their packs by DM): Low Rise, Apple Keyboard, Glass Shine, Inertia Ra
 hard pop click 2364, classic click 1117, air woosh 1489,
 space stutter intro riser 1144, Nikon camera shutter 1434,
 fairy magic sparkle 871, magic notification ring 2344.
+
+## Building-in-public reel (2026-11-18)
+
+| File | Use for | Source | License |
+|---|---|---|---|
+| kick.mp3 | the "kick them out" flick | Mixkit id 2047, listed on mixkit.co/free-sound-effects/kick/ (assets.mixkit.co/active_storage/sfx/2047/2047-preview.mp3); picked by measurement: 0.26 s, low-heavy thump, onset 0.13 s | Mixkit free license, no credit |

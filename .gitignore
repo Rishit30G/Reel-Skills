@@ -53,3 +53,7 @@ capture/
 contact.png
 sheet.png
 probe-*.png
+
+# Source footage and per-reel working files
+footage/
+editing/*/work/

@@ -4,8 +4,10 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url).pathname;
-const SR = 48000, HOP = 64, DUR = 15;
-const raw = execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', root + 'audio/score.wav',
+// optional: node audio/beats.mjs <src.wav> <dst.json> <dur> (defaults: audio/score.wav -> beats.json, 15 s)
+const [SRC, DST, DUR] = process.argv[4] ? [process.argv[2], process.argv[3], Number(process.argv[4])] : [root + 'audio/score.wav', root + 'beats.json', 15];
+const SR = 48000, HOP = 64;
+const raw = execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', SRC,
   '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
 const x = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
 
@@ -82,7 +84,7 @@ const beats = [];
 for (let k = 0; offset + k * period < DUR - 1e-6; k++) beats.push(+(offset + k * period).toFixed(5));
 const resid = snapped.map(([k, t]) => Math.abs(t - (offset + (k + k0) * period)));
 const out = {
-  source: 'audio/score.wav',
+  source: SRC.replace(root, ''),
   method: 'kick-band onset envelope, autocorrelation tempo, onset-snapped least-squares grid',
   bpm: +(60 / period).toFixed(3),
   period: +period.toFixed(6),
@@ -93,5 +95,5 @@ const out = {
   maxResidualMs: +(Math.max(...resid) * 1000).toFixed(2),
   onsets: peaks.map((p) => +(p - LAG).toFixed(4)),
 };
-writeFileSync(root + 'beats.json', JSON.stringify(out, null, 1));
+writeFileSync(DST, JSON.stringify(out, null, 1));
 console.log(`beats.json: ${out.bpm} BPM, offset ${out.offset}s, ${beats.length} beats, ${snapped.length} snapped, max residual ${out.maxResidualMs} ms`);
