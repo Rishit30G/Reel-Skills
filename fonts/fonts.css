@@ -35,3 +35,9 @@
 @font-face { font-family: "American Typewriter"; src: local("American Typewriter"), url("SpecialElite-Regular.ttf") format("truetype"); font-weight: 400; }
 @font-face { font-family: "American Typewriter"; src: local("American Typewriter Bold"), local("AmericanTypewriter-Bold"), url("SpecialElite-Regular.ttf") format("truetype"); font-weight: 700; }
 @font-face { font-family: "Impact";              src: local("Impact"),           url("Anton-Regular.ttf") format("truetype");      font-weight: 400; }
+
+/* ---- brand: rtCamp (from the rtcamp-2024 theme, OFL) ---- */
+@font-face { font-family: "Reddit Sans"; src: url("RedditSans.woff2") format("woff2"); font-weight: 300 900; font-style: normal; }
+@font-face { font-family: "Reddit Mono"; src: url("RedditMono.woff2") format("woff2"); font-weight: 300 900; font-style: normal; }
+/* rtCamp Public Speaking design system face (Google Fonts, OFL), latin subset */
+@font-face { font-family: "Google Sans Flex"; src: url("GoogleSansFlex.woff2") format("woff2"); font-weight: 300 700; font-style: normal; }
